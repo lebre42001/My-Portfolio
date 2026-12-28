@@ -30,11 +30,11 @@ export default function Navbar({
 
   return (
     <header className="no-print sticky top-0 z-40 border-b border-[#232B36] bg-[#090C10]/94 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 md:gap-8 lg:px-8">
         {/* Zone 1: Owner portrait + wordmark */}
         <a
           href="#top"
-          className="inline-flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-[#E6EDF3] transition-colors hover:text-white whitespace-nowrap shrink-0"
+          className="inline-flex min-w-0 items-center gap-2.5 font-display text-base font-semibold tracking-tight text-[#E6EDF3] transition-colors hover:text-white whitespace-nowrap shrink-0 sm:text-lg"
         >
           <img
             src={PROFILE.avatarImage}

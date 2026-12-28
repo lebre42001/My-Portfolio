@@ -451,20 +451,20 @@ export default function ProofLinksModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="proof-modal-title"
-      className="no-print fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#05070A]/85 p-4 backdrop-blur-sm sm:items-center sm:p-6"
+      className="no-print fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#05070A]/85 p-2.5 backdrop-blur-sm sm:items-center sm:p-6"
       onClick={onClose}
     >
       <div
-        className="relative my-6 w-full max-w-3xl overflow-hidden rounded-xl border border-[#323D4D] bg-[#0F141B] shadow-2xl shadow-black/60"
+        className="relative my-2 w-full max-w-3xl overflow-hidden rounded-xl border border-[#323D4D] bg-[#0F141B] shadow-2xl shadow-black/60 sm:my-6"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-[#232B36] bg-[#0B0F15] px-6 py-4">
-          <div>
+        <div className="flex items-start justify-between gap-3 border-b border-[#232B36] bg-[#0B0F15] px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4">
+          <div className="min-w-0">
             <p className="text-xs font-medium text-[#60A5FA]">Google Drive Proof Manager</p>
             <h3
               id="proof-modal-title"
-              className="mt-1 font-display text-xl font-semibold text-[#E6EDF3]"
+              className="mt-1 break-words font-display text-lg font-semibold leading-snug text-[#E6EDF3] sm:text-xl"
             >
               Link Resume, 31 Certificates & Capstone Proof
             </h3>
@@ -480,8 +480,8 @@ export default function ProofLinksModal({
         </div>
 
         {/* Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#232B36] bg-[#0B0F15]/60 px-6 py-3">
-          <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#232B36] bg-[#090C10] p-1">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#232B36] bg-[#0B0F15]/60 px-4 py-3 sm:gap-3 sm:px-6">
+          <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-lg border border-[#232B36] bg-[#090C10] p-1">
             {(
               [
                 { id: 'resume', label: 'Resume (Drive)' },
@@ -513,7 +513,7 @@ export default function ProofLinksModal({
         </div>
 
         {/* Body */}
-        <div className="max-h-[62vh] overflow-y-auto px-6 py-5">
+        <div className="max-h-[66vh] overflow-y-auto px-4 py-4 sm:max-h-[62vh] sm:px-6 sm:py-5">
           {activeTab === 'resume' && (
             <div className="space-y-4">
               <p className="text-xs leading-relaxed text-[#919BA6]">
@@ -1093,20 +1093,20 @@ export default function ProofLinksModal({
         </div>
 
         {/* Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#232B36] bg-[#0B0F15] px-6 py-4">
-          <p className="text-xs text-[#919BA6]">Links are saved privately in this browser.</p>
-          <div className="flex items-center gap-2.5">
+        <div className="flex flex-col gap-3 border-t border-[#232B36] bg-[#0B0F15] px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6 sm:py-4">
+          <p className="text-xs text-[#A3AEB9]">Links are saved privately in this browser.</p>
+          <div className="flex w-full items-center gap-2.5 sm:w-auto">
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[40px] rounded-md border border-[#232B36] bg-[#0F141B] px-4 py-2 text-xs font-medium text-[#E6EDF3] hover:border-[#323D4D] cursor-pointer"
+              className="min-h-[42px] flex-1 rounded-md border border-[#232B36] bg-[#0F141B] px-4 py-2 text-xs font-medium text-[#E6EDF3] hover:border-[#323D4D] cursor-pointer sm:min-h-[40px] sm:flex-none"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleSaveAll}
-              className="min-h-[40px] rounded-md bg-[#3B82F6] px-5 py-2 text-xs font-semibold text-white hover:bg-[#2563EB] cursor-pointer"
+              className="min-h-[42px] flex-1 rounded-md bg-[#3B82F6] px-5 py-2 text-xs font-semibold text-white hover:bg-[#2563EB] cursor-pointer sm:min-h-[40px] sm:flex-none"
             >
               Save Links
             </button>

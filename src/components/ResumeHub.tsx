@@ -86,29 +86,29 @@ export default function ResumeHub({
   };
 
   return (
-    <section id="resume" className="border-b border-[#232B36] bg-[#0C1118] py-16 lg:py-24 print-surface">
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+    <section id="resume" className="border-b border-[#232B36] bg-[#0C1118] py-12 sm:py-16 lg:py-24 print-surface">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section header */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-[#60A5FA] print-text-muted">
               01. Resume & Qualifications
             </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#E6EDF3] lg:text-4xl print-text-dark">
+            <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#E6EDF3] sm:text-3xl lg:text-4xl print-text-dark">
               Resume & Experience
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#A3AEB9] print-text-muted">
+            <p className="mt-3 text-sm leading-relaxed text-[#A3AEB9] sm:text-base print-text-muted">
               Explore my capstone leadership, IT lab experience, skills, and 31 certificates—ready for a 600-hour OJT or internship.
             </p>
           </div>
 
-          <div className="no-print flex flex-wrap items-center gap-2.5 shrink-0">
+          <div className="no-print grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:shrink-0">
             {hasResumeDriveUrl && (
               <a
                 href={proofLinks.resumeDriveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-md bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB] whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-md bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB] whitespace-nowrap sm:w-auto sm:shrink-0"
               >
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Open Resume (Drive)</span>
@@ -118,7 +118,7 @@ export default function ResumeHub({
             <button
               type="button"
               onClick={handlePrint}
-              className={`inline-flex min-h-[40px] items-center gap-2 rounded-md px-4 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-md px-4 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap sm:w-auto sm:shrink-0 ${
                 hasResumeDriveUrl
                   ? 'border border-[#323D4D] bg-[#151B24] text-[#E6EDF3] hover:bg-[#1E2633]'
                   : 'bg-[#E6EDF3] text-[#090C10] hover:bg-white'
@@ -131,7 +131,7 @@ export default function ResumeHub({
             <button
               type="button"
               onClick={handleCopySummary}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-[#232B36] bg-[#0F141B] px-3.5 py-2 text-xs font-medium text-[#E6EDF3] transition-colors hover:border-[#323D4D] hover:bg-[#151B24] cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-md border border-[#232B36] bg-[#0F141B] px-3.5 py-2 text-xs font-medium text-[#E6EDF3] transition-colors hover:border-[#323D4D] hover:bg-[#151B24] cursor-pointer whitespace-nowrap sm:w-auto sm:shrink-0"
             >
               {copiedSummary ? (
                 <Check className="h-3.5 w-3.5 text-[#60A5FA]" aria-hidden="true" />
@@ -161,13 +161,13 @@ export default function ResumeHub({
         </div>
 
         {/* Precision IDE document workspace */}
-        <div className="mt-10 overflow-hidden rounded-xl border border-[#232B36] bg-[#0F141B] print-surface">
+        <div className="mt-8 overflow-hidden rounded-xl border border-[#232B36] bg-[#0F141B] sm:mt-10 print-surface">
           {/* Interactive tab toolbar */}
-          <div className="no-print flex flex-col justify-between gap-4 border-b border-[#232B36] bg-[#0B0F15] px-5 py-3.5 sm:flex-row sm:items-center lg:px-6">
+          <div className="no-print flex flex-col justify-between gap-3 border-b border-[#232B36] bg-[#0B0F15] px-4 py-3 sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-3.5 lg:px-6">
             <div
               role="tablist"
               aria-label="Resume sections"
-              className="inline-flex w-fit items-center gap-1 rounded-lg border border-[#232B36] bg-[#090C10] p-1"
+              className="flex w-full items-center gap-1 overflow-x-auto rounded-lg border border-[#232B36] bg-[#090C10] p-1 sm:inline-flex sm:w-fit"
             >
               {(
                 [
@@ -184,7 +184,7 @@ export default function ResumeHub({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => onTabChange(tab.id)}
-                    className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`flex-1 rounded-md px-2.5 py-2 text-center text-xs font-medium transition-colors cursor-pointer whitespace-nowrap sm:flex-none sm:px-3.5 sm:py-1.5 sm:shrink-0 ${
                       isActive
                         ? 'bg-[#151B24] text-[#E6EDF3] ring-1 ring-[#323D4D]'
                         : 'text-[#A3AEB9] hover:text-[#E6EDF3]'
@@ -238,25 +238,25 @@ export default function ResumeHub({
               <h3 className="text-base font-bold text-gray-900">Student Experience & Capstone</h3>
             </div>
             {EXPERIENCE_LIST.map((role) => (
-              <article key={role.id} className="p-6 lg:p-8">
+              <article key={role.id} className="p-4 sm:p-6 lg:p-8">
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-8">
-                  <div className="lg:col-span-4">
+                  <div className="min-w-0 lg:col-span-4">
                     <p className="font-mono text-xs font-medium text-[#60A5FA] tabular-nums print-text-muted">
                       {role.period}
                       <span className="mx-2 text-[#7B8794]" aria-hidden="true">·</span>
                       {role.duration}
                     </p>
-                    <h3 className="mt-2 font-display text-xl font-semibold text-[#E6EDF3] print-text-dark">
+                    <h3 className="mt-2 break-words font-display text-lg font-semibold text-[#E6EDF3] sm:text-xl print-text-dark">
                       {role.company}
                     </h3>
                     {role.location && (
                       <p className="mt-1 text-sm text-[#A3AEB9] print-text-muted">{role.location}</p>
                     )}
-                    <p className="mt-3 text-xs text-[#A3AEB9] print-text-muted">{role.focus}</p>
+                    <p className="mt-2.5 text-xs leading-relaxed text-[#A3AEB9] sm:mt-3 print-text-muted">{role.focus}</p>
                   </div>
 
-                  <div className="lg:col-span-8">
-                    <h4 className="text-base font-semibold text-[#E6EDF3] print-text-dark">
+                  <div className="min-w-0 lg:col-span-8">
+                    <h4 className="break-words text-base font-semibold text-[#E6EDF3] print-text-dark">
                       {role.role}
                     </h4>
                     <p className="mt-2 text-sm leading-relaxed text-[#A3AEB9] print-text-muted">
@@ -265,17 +265,17 @@ export default function ResumeHub({
 
                     <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#C9D1D9] print-text-dark">
                       {role.highlights.map((item) => (
-                        <li key={item} className="flex items-start gap-3">
+                        <li key={item} className="flex items-start gap-2.5 sm:gap-3">
                           <span
                             aria-hidden="true"
                             className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#60A5FA]"
                           />
-                          <span>{item}</span>
+                          <span className="min-w-0 break-words">{item}</span>
                         </li>
                       ))}
                     </ul>
 
-                    <p className="mt-5 font-mono text-xs text-[#A3AEB9] print-text-muted">
+                    <p className="mt-5 break-words font-mono text-xs leading-relaxed text-[#A3AEB9] print-text-muted">
                       {role.stack.join(' · ')}
                     </p>
                   </div>
@@ -293,7 +293,7 @@ export default function ResumeHub({
               <h3 className="text-base font-bold text-gray-900">Technical Skills</h3>
             </div>
             {(activeTab === 'skills' ? visibleSkillGroups : SKILL_GROUPS).map((group) => (
-              <div key={group.id} className="p-6 lg:p-8">
+              <div key={group.id} className="p-4 sm:p-6 lg:p-8">
                 <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
                   <div>
                     <h3 className="font-display text-xl font-semibold text-[#E6EDF3] print-text-dark">
@@ -335,7 +335,7 @@ export default function ResumeHub({
           {/* Tab Panel: Credentials & 31 Google Drive Certificates (always shown on print) */}
           <div
             role="tabpanel"
-            className={`${activeTab === 'credentials' ? 'block' : 'hidden print:block'} p-6 lg:p-8`}
+            className={`${activeTab === 'credentials' ? 'block' : 'hidden print:block'} p-4 sm:p-6 lg:p-8`}
           >
             <div className="print-only hidden pb-3">
               <h3 className="text-base font-bold text-gray-900">
@@ -345,13 +345,13 @@ export default function ResumeHub({
 
             {/* Drive folder banner */}
             <div className="no-print mb-6 flex flex-col justify-between gap-4 rounded-lg border border-[#232B36] bg-[#0B0F15] p-4 sm:flex-row sm:items-center">
-              <div className="flex items-start gap-3">
+              <div className="flex min-w-0 items-start gap-3">
                 <FolderOpen className="mt-0.5 h-5 w-5 shrink-0 text-[#60A5FA]" aria-hidden="true" />
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-semibold text-[#E6EDF3]">
                     31 Certificates Folder (Google Drive)
                   </p>
-                  <p className="mt-0.5 text-xs text-[#A3AEB9]">
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#A3AEB9]">
                     {hasCertsFolderUrl
                       ? allCredentials.length > 0
                         ? 'Open the complete Google Drive folder containing all 31 certificates, or browse individual links below.'
@@ -366,7 +366,7 @@ export default function ResumeHub({
                   href={proofLinks.certificatesFolderUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md bg-[#3B82F6] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#2563EB] whitespace-nowrap shrink-0"
+                  className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-md bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2563EB] whitespace-nowrap sm:min-h-[38px] sm:w-auto sm:shrink-0"
                 >
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Open Drive Folder</span>

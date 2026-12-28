@@ -26,7 +26,7 @@ function DualPathLoRaFlow() {
   ];
 
   return (
-    <div className="mt-6 rounded-xl border border-[#232B36] bg-[#090C10] p-5">
+    <div className="mt-6 rounded-xl border border-[#232B36] bg-[#090C10] p-4 sm:p-5">
       <h4 className="font-display text-base font-semibold text-[#E6EDF3]">
         Dual-Path Reporting & Offline LoRa Flow
       </h4>
@@ -122,15 +122,15 @@ export default function CaseStudyModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="case-study-modal-title"
-      className="no-print fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#05070A]/85 p-4 backdrop-blur-sm sm:items-center sm:p-6"
+      className="no-print fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#05070A]/85 p-2.5 backdrop-blur-sm sm:items-center sm:p-6"
       onClick={onClose}
     >
       <div
-        className="relative my-6 w-full max-w-4xl overflow-hidden rounded-xl border border-[#323D4D] bg-[#0F141B] shadow-2xl shadow-black/60"
+        className="relative my-2 w-full max-w-4xl overflow-hidden rounded-xl border border-[#323D4D] bg-[#0F141B] shadow-2xl shadow-black/60 sm:my-6"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
-        <div className="flex items-start justify-between gap-4 border-b border-[#232B36] bg-[#0B0F15] px-6 py-4">
+        <div className="flex items-start justify-between gap-3 border-b border-[#232B36] bg-[#0B0F15] px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4">
           <div className="min-w-0">
             <p className="text-xs text-[#A3AEB9]">
               <span>{study.category}</span>
@@ -139,7 +139,7 @@ export default function CaseStudyModal({
             </p>
             <h3
               id="case-study-modal-title"
-              className="mt-1 font-display text-2xl font-semibold tracking-tight text-[#E6EDF3]"
+              className="mt-1 break-words font-display text-lg font-semibold leading-snug tracking-tight text-[#E6EDF3] sm:text-2xl"
             >
               {study.title}
             </h3>
@@ -169,15 +169,15 @@ export default function CaseStudyModal({
         )}
 
         {/* Body */}
-        <div className="max-h-[72vh] overflow-y-auto px-6 py-6 sm:px-8">
+        <div className="max-h-[76vh] overflow-y-auto px-4 py-4 sm:max-h-[72vh] sm:px-8 sm:py-6">
           {/* Interactive Real Interface Previews Gallery */}
           {gallery.length > 0 && activePreview && (
             <div className="mb-6 overflow-hidden rounded-xl border border-[#232B36] bg-[#090C10]">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#232B36] bg-[#0B0F15] px-4 py-3">
+              <div className="flex flex-col gap-2.5 border-b border-[#232B36] bg-[#0B0F15] px-3 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-4">
                 <div
                   role="tablist"
                   aria-label="AksyRes interface previews"
-                  className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#232B36] bg-[#090C10] p-1"
+                  className="flex w-full items-center gap-1 overflow-x-auto rounded-lg border border-[#232B36] bg-[#090C10] p-1 sm:inline-flex sm:w-fit"
                 >
                   {gallery.map((item, idx) => {
                     const friendlyLabels = [
@@ -218,7 +218,7 @@ export default function CaseStudyModal({
                 </a>
               </div>
 
-              <div className="flex max-h-[420px] justify-center overflow-auto bg-[#070A0E] p-4">
+              <div className="flex max-h-[340px] justify-center overflow-auto bg-[#070A0E] p-3 sm:max-h-[420px] sm:p-4">
                 <img
                   src={activePreview.url}
                   alt={activePreview.alt}
@@ -386,11 +386,11 @@ export default function CaseStudyModal({
         </div>
 
         {/* Footer actions */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#232B36] bg-[#0B0F15] px-6 py-4">
+        <div className="flex flex-col-reverse gap-2.5 border-t border-[#232B36] bg-[#0B0F15] px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-4">
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[40px] rounded-md border border-[#232B36] bg-[#0F141B] px-4 py-2 text-xs font-medium text-[#E6EDF3] transition-colors hover:border-[#323D4D] cursor-pointer"
+            className="min-h-[42px] w-full rounded-md border border-[#232B36] bg-[#0F141B] px-4 py-2 text-xs font-medium text-[#E6EDF3] transition-colors hover:border-[#323D4D] cursor-pointer sm:min-h-[40px] sm:w-auto"
           >
             Close
           </button>
@@ -398,7 +398,7 @@ export default function CaseStudyModal({
           <button
             type="button"
             onClick={() => onInquireAbout(study.title)}
-            className="min-h-[40px] rounded-md bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB] cursor-pointer"
+            className="min-h-[42px] w-full rounded-md bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB] cursor-pointer sm:min-h-[40px] sm:w-auto"
           >
             Ask about this project
           </button>

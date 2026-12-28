@@ -25,6 +25,11 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     letter-spacing: 0.006em;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {

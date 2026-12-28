@@ -10,14 +10,14 @@ export default function Footer({ onOpenProofManager }: FooterProps) {
 
   return (
     <footer className="no-print border-t border-[#232B36] bg-[#090C10]">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 py-8 text-xs text-[#A3AEB9] sm:flex-row sm:items-center lg:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-7 text-xs text-[#A3AEB9] sm:flex-row sm:items-center sm:px-6 sm:py-8 lg:px-8">
         <p>
           <span className="font-medium text-[#E6EDF3]">{PROFILE.name}</span>
           <span className="mx-2 text-[#7B8794]" aria-hidden="true">·</span>
           <span>© {year}</span>
         </p>
 
-        <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-6">
+        <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2.5 sm:gap-6">
           <a href="#resume" className="transition-colors hover:text-[#E6EDF3]">
             Resume
           </a>

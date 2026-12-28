@@ -187,30 +187,32 @@ export default function InquirySection({
   };
 
   return (
-    <section id="contact" className="no-print bg-[#0C1118] py-16 lg:py-24">
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+    <section id="contact" className="no-print bg-[#0C1118] py-12 sm:py-16 lg:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left column: direct recruiter contact details */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <p className="text-sm font-medium text-[#60A5FA]">
               03. Contact
             </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#E6EDF3] lg:text-4xl">
+            <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#E6EDF3] sm:text-3xl lg:text-4xl">
               Send a Message
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#A3AEB9]">
+            <p className="mt-3 text-sm leading-relaxed text-[#A3AEB9] sm:text-base">
               Available for a 600-hour IT internship or OJT, entry-level roles, website projects, and tech support.
             </p>
 
-            <div className="mt-8 space-y-5 border-t border-[#232B36] pt-6">
+            <div className="mt-7 space-y-5 border-t border-[#232B36] pt-6 sm:mt-8">
               <div>
                 <p className="text-xs font-medium text-[#A3AEB9]">Direct Email</p>
                 <div className="mt-2 space-y-2.5">
                   {[PROFILE.email, PROFILE.secondaryEmail].map((address) => {
                     const isCopied = copiedEmail === address;
                     return (
-                      <div key={address} className="flex flex-wrap items-center gap-3">
-                        <span className="font-mono text-sm text-[#E6EDF3]">{address}</span>
+                      <div key={address} className="flex flex-wrap items-center gap-2 sm:gap-3">
+                        <span className="min-w-0 break-all font-mono text-xs text-[#E6EDF3] sm:text-sm">
+                          {address}
+                        </span>
                         <button
                           type="button"
                           onClick={() => handleCopyEmail(address)}
@@ -255,8 +257,8 @@ export default function InquirySection({
           </div>
 
           {/* Right column: validated inquiry form + saved confirmation */}
-          <div className="lg:col-span-7">
-            <div className="rounded-xl border border-[#232B36] bg-[#0F141B] p-6 sm:p-8">
+          <div className="min-w-0 lg:col-span-7">
+            <div className="rounded-xl border border-[#232B36] bg-[#0F141B] p-4 sm:p-8">
               {lastSubmitted ? (
                 <div className="space-y-5">
                   <div>
@@ -285,10 +287,10 @@ export default function InquirySection({
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                     <a
                       href={buildMailtoHref(lastSubmitted)}
-                      className="inline-flex min-h-[42px] items-center gap-2 rounded-md bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB] whitespace-nowrap shrink-0"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB] whitespace-nowrap sm:min-h-[42px] sm:w-auto sm:shrink-0"
                     >
                       <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Open in Email App</span>
@@ -297,7 +299,7 @@ export default function InquirySection({
                     <button
                       type="button"
                       onClick={() => handleCopyDraft(lastSubmitted)}
-                      className="inline-flex min-h-[42px] items-center gap-2 rounded-md border border-[#232B36] bg-[#151B24] px-4 py-2 text-xs font-medium text-[#E6EDF3] transition-colors hover:border-[#323D4D] cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border border-[#232B36] bg-[#151B24] px-4 py-2 text-xs font-medium text-[#E6EDF3] transition-colors hover:border-[#323D4D] cursor-pointer whitespace-nowrap sm:min-h-[42px] sm:w-auto sm:shrink-0"
                     >
                       <Copy className="h-3.5 w-3.5 text-[#A3AEB9]" aria-hidden="true" />
                       <span>Copy Message</span>
@@ -306,7 +308,7 @@ export default function InquirySection({
                     <button
                       type="button"
                       onClick={() => setLastSubmitted(null)}
-                      className="inline-flex min-h-[42px] items-center px-3 py-2 text-xs font-medium text-[#A3AEB9] transition-colors hover:text-[#E6EDF3] cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex min-h-[42px] w-full items-center justify-center px-3 py-2 text-xs font-medium text-[#A3AEB9] transition-colors hover:text-[#E6EDF3] cursor-pointer whitespace-nowrap sm:w-auto sm:shrink-0"
                     >
                       Write another message
                     </button>
@@ -331,7 +333,7 @@ export default function InquirySection({
                         placeholder="Taylor Morgan"
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? 'inq-name-error' : undefined}
-                        className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#232B36] bg-[#090C10] px-3.5 text-sm text-[#E6EDF3] placeholder:text-[#7B8794] transition-colors focus:border-[#3B82F6] focus:outline-none"
+                        className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#232B36] bg-[#090C10] px-3.5 text-base text-[#E6EDF3] placeholder:text-[#7B8794] transition-colors focus:border-[#3B82F6] focus:outline-none sm:text-sm"
                       />
                       {errors.name && (
                         <p id="inq-name-error" className="mt-1.5 flex items-center gap-1.5 text-xs text-[#FCA5A5]">
@@ -356,7 +358,7 @@ export default function InquirySection({
                         placeholder="taylor@company.com"
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? 'inq-email-error' : undefined}
-                        className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#232B36] bg-[#090C10] px-3.5 text-sm text-[#E6EDF3] placeholder:text-[#7B8794] transition-colors focus:border-[#3B82F6] focus:outline-none"
+                        className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#232B36] bg-[#090C10] px-3.5 text-base text-[#E6EDF3] placeholder:text-[#7B8794] transition-colors focus:border-[#3B82F6] focus:outline-none sm:text-sm"
                       />
                       {errors.email && (
                         <p id="inq-email-error" className="mt-1.5 flex items-center gap-1.5 text-xs text-[#FCA5A5]">
@@ -378,7 +380,7 @@ export default function InquirySection({
                         value={organization}
                         onChange={(e) => setOrganization(e.target.value)}
                         placeholder="Acme Operations"
-                        className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#232B36] bg-[#090C10] px-3.5 text-sm text-[#E6EDF3] placeholder:text-[#7B8794] transition-colors focus:border-[#3B82F6] focus:outline-none"
+                        className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#232B36] bg-[#090C10] px-3.5 text-base text-[#E6EDF3] placeholder:text-[#7B8794] transition-colors focus:border-[#3B82F6] focus:outline-none sm:text-sm"
                       />
                     </div>
 
@@ -390,7 +392,7 @@ export default function InquirySection({
                         id="inq-timeline"
                         value={timeline}
                         onChange={(e) => setTimeline(e.target.value)}
-                        className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#232B36] bg-[#090C10] px-3 text-sm text-[#E6EDF3] transition-colors focus:border-[#3B82F6] focus:outline-none"
+                        className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#232B36] bg-[#090C10] px-3 text-base text-[#E6EDF3] transition-colors focus:border-[#3B82F6] focus:outline-none sm:text-sm"
                       >
                         {TIMELINES.map((option) => (
                           <option key={option} value={option} className="bg-[#0F141B]">
@@ -439,7 +441,7 @@ export default function InquirySection({
                       placeholder="Share your 600-hour OJT/internship schedule, department focus (web, IoT, or IT support), or project details..."
                       aria-invalid={Boolean(errors.message)}
                       aria-describedby={errors.message ? 'inq-message-error' : undefined}
-                      className="mt-1.5 w-full rounded-md border border-[#232B36] bg-[#090C10] px-3.5 py-3 text-sm leading-relaxed text-[#E6EDF3] placeholder:text-[#7B8794] transition-colors focus:border-[#3B82F6] focus:outline-none"
+                      className="mt-1.5 w-full rounded-md border border-[#232B36] bg-[#090C10] px-3.5 py-3 text-base leading-relaxed text-[#E6EDF3] placeholder:text-[#7B8794] transition-colors focus:border-[#3B82F6] focus:outline-none sm:text-sm"
                     />
                     {errors.message && (
                       <p id="inq-message-error" className="mt-1.5 flex items-center gap-1.5 text-xs text-[#FCA5A5]">
@@ -449,13 +451,13 @@ export default function InquirySection({
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                    <p className="text-xs text-[#A3AEB9]">
+                  <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                    <p className="text-xs leading-relaxed text-[#A3AEB9]">
                       Checks your message and lets you send it via your email app to both addresses.
                     </p>
                     <button
                       type="submit"
-                      className="min-h-[44px] rounded-md bg-[#3B82F6] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2563EB] cursor-pointer whitespace-nowrap shrink-0"
+                      className="min-h-[44px] w-full rounded-md bg-[#3B82F6] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2563EB] cursor-pointer whitespace-nowrap sm:w-auto sm:shrink-0"
                     >
                       Prepare Email
                     </button>
